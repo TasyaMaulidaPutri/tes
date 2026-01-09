@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-people-fill"></i> Daftar Penyewa</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">ID Penyewa</th>
+                            <th>Nama Penyewa</th>
+                            <th>No HP</th>
+                            <th>Menyewa Kamar</th>
+                            <th class="text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% penyewa.forEach(row => { %>
+                        <tr>
+                            <td class="ps-4 fw-bold text-secondary">#<%= row.id_penyewa %></td>
+                            <td>
+                                <div class="fw-bold text-dark"><%= row.nama_penyewa %></div>
+                            </td>
+                            <td>
+                                <span class="badge bg-info-subtle text-info rounded-pill px-3">
+                                    <i class="bi bi-whatsapp"></i> <%= row.no_hp || 'Belum diisi' %>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="text-muted small"><%= row.jenis_kamar || 'Tidak aktif' %></span>
+                            </td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-danger border-0"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

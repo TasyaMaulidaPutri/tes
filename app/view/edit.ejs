@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-pencil-square"></i> Edit Data Kamar</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/kamar/update/<%= kamar.id_kamar %>" method="POST">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Jenis Kamar</label>
+                            <input type="text" name="jenis_kamar" class="form-control" value="<%= kamar.jenis_kamar %>" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Fasilitas</label>
+                            <textarea name="fasilitas" class="form-control" rows="2"><%= kamar.fasilitas %></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Harga per Bulan</label>
+                            <input type="number" name="harga" class="form-control" value="<%= kamar.harga %>" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Status</label>
+                            <select name="status_kamar" id="statusSelect" class="form-select" onchange="togglePenyewa()">
+                                <option value="tersedia" <%= kamar.status_kamar === 'tersedia' ? 'selected' : '' %>>Tersedia</option>
+                                <option value="terisi" <%= kamar.status_kamar === 'terisi' ? 'selected' : '' %>>Terisi</option>
+                                <option value="maintenance" <%= kamar.status_kamar === 'maintenance' ? 'selected' : '' %>>Maintenance</option>
+                            </select>
+                        </div>
+
+                        <div id="inputPenyewaContainer" class="mb-3 p-3 bg-light rounded" style="display: <%= kamar.status_kamar === 'terisi' ? 'block' : 'none' %>;">
+                            <label class="form-label text-primary fw-bold">Nama Penyewa</label>
+                            <input type="text" name="nama_penyewa" id="namaPenyewa" class="form-control" 
+                                   placeholder="Masukkan nama penyewa" value="<%= kamar.nama_penyewa || '' %>">
+                            <small class="text-muted">Wajib diisi jika kamar sudah terisi.</small>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary px-4">Simpan Perubahan</button>
+                            <a href="/" class="btn btn-secondary px-4">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePenyewa() {
+        const status = document.getElementById('statusSelect').value;
+        const container = document.getElementById('inputPenyewaContainer');
+        const inputField = document.getElementById('namaPenyewa');
+
+        if (status === 'terisi') {
+            container.style.display = 'block';
+            inputField.setAttribute('required', 'required');
+        } else {
+            container.style.display = 'none';
+            inputField.removeAttribute('required');
+            inputField.value = ''; 
+        }
+    }
+</script>
+
+<%- include('partials/footer') %>

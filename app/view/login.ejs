@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-5 col-lg-4">
+            <div class="card shadow-lg border-0 mt-5">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0"><i class="bi bi-shield-lock"></i> Portal Pemilik Kost</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/login" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Email Pemilik</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                <input type="email" name="email" class="form-control" placeholder="admin@ngekos.com" required autofocus>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-key"></i></span>
+                                <input type="password" name="password" class="form-control" placeholder="******" required>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                <i class="bi bi-box-arrow-in-right"></i> Masuk Sekarang
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center py-3">
+                    <a href="/" class="text-decoration-none text-muted small">
+                        <i class="bi bi-arrow-left"></i> Kembali ke Beranda
+                    </a>
+                </div>
+            </div>
+            
+            <div class="alert alert-info mt-4 text-center shadow-sm" style="border-radius: 10px;">
+                <small><i class="bi bi-info-circle"></i> Gunakan akun pemilik untuk mengelola data kamar, menambah, atau menghapus data kost.</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

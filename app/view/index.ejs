@@ -1,0 +1,96 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <div class="card bg-primary text-white mb-4 shadow border-0" style="border-radius: 15px;">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="display-6 fw-bold"><i class="bi bi-house-door-fill"></i> Selamat Datang di Kost Kami</h2>
+                    <p class="mb-1"><i class="bi bi-geo-alt-fill"></i> Alamat: <%= infoPemilik.alamat || 'Jl. Contoh No. 123, Yogyakarta' %></p>
+                    <p><i class="bi bi-person-badge-fill"></i> Pemilik: <%= infoPemilik.nama_pemilik || 'Admin Ngekos' %></p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="small mb-2">Butuh bantuan? Hubungi kami:</p>
+                    <a href="#" class="btn btn-light text-primary fw-bold rounded-pill shadow-sm">
+                        <i class="bi bi-whatsapp"></i> Chat WhatsApp: 081234567890
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history"></i> Kamar Terbaru</h5>
+            <% if (user) { %>
+                <a href="/kamar/tambah" class="btn btn-light btn-sm fw-bold text-primary"><i class="bi bi-plus-circle"></i> Tambah Kamar</a>
+            <% } %>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr class="text-secondary">
+                            <th class="ps-4">ID</th>
+                            <th>Jenis Kamar</th>
+                            <th>Fasilitas</th>
+                            <th>Harga / Bulan</th>
+                            <th>Status</th>
+                            <th>Penyewa</th>
+                            <% if (user) { %><th class="text-center">Aksi</th><% } %>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% kamar.forEach(row => { %>
+                        <tr>
+                            <td class="ps-4 fw-bold"><%= row.id_kamar %></td>
+                            <td>
+                                <div class="fw-bold text-dark"><%= row.jenis_kamar %></div>
+                                <small class="text-muted"><%= row.deskripsi || 'Kamar nyaman dan bersih' %></small>
+                            </td>
+                            <td>
+                                <span class="text-primary small"><i class="bi bi-check2-square"></i> <%= row.fasilitas || 'Fasilitas standar' %></span>
+                            </td>
+                            <td class="fw-bold text-primary">Rp <%= row.harga %></td>
+                            <td>
+                                <% 
+                                    let statusBadge = 'bg-success-subtle text-success';
+                                    if(row.status_kamar === 'terisi') statusBadge = 'bg-danger-subtle text-danger';
+                                    if(row.status_kamar === 'maintenance') statusBadge = 'bg-warning-subtle text-warning';
+                                %>
+                                <span class="badge <%= statusBadge %> rounded-pill text-uppercase px-3" style="font-size: 0.7rem; border: 1px solid currentColor;">
+                                    ● <%= row.status_kamar %>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-person-circle me-2 text-secondary"></i>
+                                    <span class="<%= row.nama_penyewa ? 'fw-bold text-dark' : 'text-muted' %>">
+                                        <%= row.nama_penyewa || 'Kosong' %>
+                                    </span>
+                                </div>
+                            </td>
+                            <% if (user) { %>
+                            <td class="text-center pe-3">
+                                <div class="d-flex justify-content-center gap-1">
+                                    <a href="/kamar/edit/<%= row.id_kamar %>" class="btn btn-sm btn-outline-warning border-0" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                                    <form action="/kamar/hapus/<%= row.id_kamar %>" method="POST" onsubmit="return confirm('Hapus data?')">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger border-0" title="Hapus"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                            <% } %>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5 mb-4 text-muted small">
+        © 2026 Kelompok E7 - Ngekos.Yuk | <a href="#" class="text-decoration-none text-muted"><i class="bi bi-github"></i> Template Repository</a>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-plus-circle"></i> Tambah Kamar Baru</h5>
+            </div>
+            <div class="card-body">
+                <form action="/kamar/tambah" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Jenis Kamar</label>
+                        <input type="text" name="jenis_kamar" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Harga Sewa (Rp)</label>
+                        <input type="number" name="harga" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select name="status_kamar" class="form-select">
+                            <option value="tersedia">Tersedia</option>
+                            <option value="terisi">Terisi</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nama Penyewa</label>
+                        <input type="text" name="nama_penyewa" class="form-control" placeholder="Kosongkan jika belum ada penyewa">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fasilitas</label>
+                        <input type="text" name="fasilitas" class="form-control" placeholder="Contoh: AC, WiFi, KM Dalam">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Deskripsi</label>
+                        <textarea name="deskripsi" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Simpan Data</button>
+                    <a href="/" class="btn btn-secondary">Batal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>
